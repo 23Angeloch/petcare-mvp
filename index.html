@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetCare · Cuidado integral para tu mascota</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABECERA SUPERIOR -->
+    <header class="topbar" id="topbar">
+      <div class="brand" onclick="handleBrandClick()" role="button" tabindex="0">
+        <svg class="brand-paws" width="22" height="20" viewBox="0 0 24 22" fill="none" aria-hidden="true">
+          <ellipse cx="6.5" cy="5" rx="2" ry="2.6" fill="currentColor"/>
+          <ellipse cx="11.5" cy="3.8" rx="1.9" ry="2.5" fill="currentColor"/>
+          <ellipse cx="15.8" cy="6" rx="1.8" ry="2.3" fill="currentColor"/>
+          <path d="M11 8.5C8.2 8.5 6 10.7 6 13.2C6 15.1 7.6 16.3 9.4 15.9C10.3 15.7 11.7 15.7 12.6 15.9C14.4 16.3 16 15.1 16 13.2C16 10.7 13.8 8.5 11 8.5Z" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">PetCare</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="user-pill hidden" id="userBadge">Invitado</span>
+
+        <button type="button" class="icon-btn shield-btn" id="shieldBtn" title="Acceso seguro PetCare" aria-label="Acceso seguro">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn notif-btn hidden" id="notifBtn" title="Notificaciones" aria-label="Notificaciones">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot hidden" id="notifDot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- TOAST DE FEEDBACK -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <main class="main-content">
+
+      <!-- VISTA 1: LOGIN (RF-01) -->
+      <section class="view" id="view-login">
+        <div class="welcome-card">
+          <div class="welcome-copy">
+            <h1>¡Hola de nuevo!</h1>
+            <p>El mejor cuidado empieza contigo.</p>
+          </div>
+          <div class="welcome-pet-art" aria-hidden="true">🐶</div>
+        </div>
+
+        <form id="loginForm" class="form-stack" novalidate>
+          <span class="field-label">Quiero ingresar como</span>
+          <div class="segmented-control" role="tablist">
+            <button type="button" class="seg-btn active" data-role="Propietario">
+              <span>🐾</span> Propietario
+            </button>
+            <button type="button" class="seg-btn" data-role="Proveedor">
+              <span>💼</span> Proveedor
+            </button>
+          </div>
+
+          <div class="field-group">
+            <label for="loginEmail">Correo electrónico</label>
+            <div class="input-wrapper" id="wrapLoginEmail">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="loginEmail" placeholder="tucorreo@ejemplo.com" value="laura.martinez@gmail.com" />
+            </div>
+            <small class="error-msg hidden" id="errLoginEmail"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="loginPassword">Contraseña</label>
+            <div class="input-wrapper" id="wrapLoginPassword">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="loginPassword" placeholder="••••••••" value="PetCare2026*" />
+              <button type="button" class="toggle-pass" data-target="loginPassword" aria-label="Mostrar contraseña">👁️</button>
+            </div>
+            <small class="error-msg hidden" id="errLoginPassword"></small>
+          </div>
+
+          <div class="right-link">
+            <a href="#" onclick="showToast('Se envió un enlace de recuperación a tu correo.'); return false;">¿Olvidaste tu contraseña?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Iniciar Sesión →</button>
+
+          <p class="switch-auth">
+            ¿No tienes cuenta? <a href="#" onclick="navigateTo('register'); return false;">Regístrate</a>
+          </p>
+        </form>
+        <p class="footer-motto"><span class="heart-blue">💙</span> Su bienestar, en buenas manos.</p>
+      </section>
+
+      <!-- VISTA 2: REGISTRO (RF-01) -->
+      <section class="view hidden" id="view-register">
+        <div class="view-header-row">
+          <button type="button" class="back-btn" onclick="navigateTo('login')" aria-label="Volver">←</button>
+          <div>
+            <h1>Crea tu cuenta</h1>
+            <p class="subtitle">El mejor cuidado para tu mascota comienza contigo.</p>
+          </div>
+        </div>
+
+        <form id="registerForm" class="form-stack" novalidate>
+          <div class="field-group">
+            <label for="regName">Nombre completo</label>
+            <div class="input-wrapper valid" id="wrapRegName">
+              <span class="input-icon">👤</span>
+              <input type="text" id="regName" placeholder="Laura Martínez" value="Laura Martínez" />
+              <span class="valid-check" id="checkName">✓</span>
+            </div>
+            <small class="hint-ok" id="hintName">✓ Nombre completo válido</small>
+            <small class="error-msg hidden" id="errRegName"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="regEmail">Correo electrónico</label>
+            <div class="input-wrapper valid" id="wrapRegEmail">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="regEmail" placeholder="laura.martinez@gmail.com" value="laura.martinez@gmail.com" />
+              <span class="valid-check" id="checkEmail">✓</span>
+            </div>
+            <small class="hint-ok" id="hintEmail">✓ Formato de correo válido</small>
+            <small class="error-msg hidden" id="errRegEmail"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="regPhone">Teléfono</label>
+            <div class="input-wrapper valid" id="wrapRegPhone">
+              <span class="input-icon">📞</span>
+              <input type="tel" id="regPhone" placeholder="+57 300 123 4567" value="+57 300 123 4567" />
+              <span class="valid-check" id="checkPhone">✓</span>
+            </div>
+            <small class="hint-ok" id="hintPhone">✓ Número válido · Colombia (+57)</small>
+            <small class="error-msg hidden" id="errRegPhone"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword">Contraseña</label>
+            <div class="input-wrapper valid" id="wrapRegPassword">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="regPassword" placeholder="Mínimo 8 caracteres" value="PetCare2026*" />
+              <button type="button" class="toggle-pass" data-target="regPassword" aria-label="Mostrar contraseña">👁️</button>
+            </div>
+            <div class="strength-bars strong" id="strengthBars">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="pass-checks">
+              <span>✓ 8 caracteres o más</span>
+              <span>✓ Mayúscula y minúscula</span>
+              <span>✓ Un número y un símbolo</span>
+            </div>
+            <small class="error-msg hidden" id="errRegPassword"></small>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="regTerms" checked />
+            <span>Acepto los <a href="#" onclick="showToast('Términos y condiciones de PetCare.'); return false;">Términos y condiciones</a> y la <a href="#" onclick="showToast('Política de privacidad de PetCare.'); return false;">Política de privacidad</a>. (Obligatorio)</span>
+          </label>
+          <small class="error-msg hidden" id="errRegTerms"></small>
+
+          <button type="submit" class="btn btn-primary">Crear cuenta →</button>
+
+          <p class="switch-auth">
+            ¿Ya tienes cuenta? <a href="#" onclick="navigateTo('login'); return false;">Iniciar sesión</a>
+          </p>
+        </form>
+      </section>
+
+      <!-- VISTA 3: INICIO PROPIETARIO -->
+      <section class="view hidden" id="view-home">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <span class="hero-kicker">SIEMPRE A SU LADO</span>
+            <h1>Cuidado integral para tu mejor amigo</h1>
+            <p>Todo lo que necesita, en un solo lugar.</p>
+          </div>
+          <div class="hero-puppy-wrap" aria-hidden="true">
+            <span class="hero-puppy">🐕</span>
+          </div>
+        </div>
+
+        <div class="quick-status-card" id="homePetBanner"></div>
+
+        <div class="section-title-block">
+          <h2>¿Qué necesita hoy?</h2>
+          <p>Encuentra el cuidado ideal para tu mascota.</p>
+        </div>
+
+        <div class="category-grid">
+          <button type="button" class="category-card" onclick="openCatalogWithFilter('Veterinaria')">
+            <div class="cat-top">
+              <span class="cat-icon">🩺</span>
+              <span class="cat-arrow">↗</span>
+            </div>
+            <h3>Salud Veterinaria</h3>
+            <p>Cuidamos su salud</p>
+          </button>
+
+          <button type="button" class="category-card" onclick="openCatalogWithFilter('Estética')">
+            <div class="cat-top">
+              <span class="cat-icon">✂️</span>
+              <span class="cat-arrow">↗</span>
+            </div>
+            <h3>Estética</h3>
+            <p>Limpio y feliz</p>
+          </button>
+
+          <button type="button" class="category-card" onclick="openCatalogWithFilter('Paseos')">
+            <div class="cat-top">
+              <span class="cat-icon">🐾</span>
+              <span class="cat-arrow">↗</span>
+            </div>
+            <h3>Paseos</h3>
+            <p>Aventuras cada día</p>
+          </button>
+
+          <button type="button" class="category-card" onclick="openCatalogWithFilter('Hospedaje')">
+            <div class="cat-top">
+              <span class="cat-icon">🏠</span>
+              <span class="cat-arrow">↗</span>
+            </div>
+            <h3>Hospedaje</h3>
+            <p>Como en casa</p>
+          </button>
+        </div>
+
+        <p class="footer-motto"><span class="heart-blue">💙</span> Su bienestar, en buenas manos.</p>
+      </section>
+
+      <!-- VISTA 4: CATÁLOGO DE PROVEEDORES -->
+      <section class="view hidden" id="view-catalog">
+        <div class="section-title-block">
+          <h1>Encuentra el mejor proveedor</h1>
+          <p>Elige un cuidado de confianza para tu mascota.</p>
+        </div>
+
+        <div class="search-box">
+          <span>🔍</span>
+          <input type="search" id="searchInput" placeholder="Buscar por nombre, barrio o servicio" />
+        </div>
+
+        <div class="filter-chips" id="filterChips">
+          <button type="button" class="chip active" data-category="Todos">Todos</button>
+          <button type="button" class="chip" data-category="Veterinaria">Veterinaria</button>
+          <button type="button" class="chip" data-category="Estética">Estética</button>
+          <button type="button" class="chip" data-category="Paseos">Paseos</button>
+          <button type="button" class="chip" data-category="Hospedaje">Hospedaje</button>
+        </div>
+
+        <p class="results-count" id="resultsCount">4 proveedores cerca de ti</p>
+        <div class="provider-list" id="providerList"></div>
+      </section>
+
+      <!-- VISTA 5: FICHA DE SERVICIO Y CALENDARIO (HU-02) -->
+      <section class="view hidden" id="view-booking">
+        <div class="view-header-row">
+          <button type="button" class="back-btn" onclick="navigateTo('catalog')" aria-label="Volver al catálogo">←</button>
+          <div>
+            <h1>Reserva su bienestar</h1>
+            <p class="subtitle">Elige el día y la hora de tu consulta.</p>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <div class="booking-col-left">
+            <div class="provider-detail-card" id="providerDetailCard"></div>
+            <div class="pet-selector-box" id="bookingPetBox"></div>
+          </div>
+
+          <div class="booking-col-right">
+            <h2 class="sub-heading">¿Cuándo nos visitan?</h2>
+
+            <div class="calendar-card">
+              <div class="calendar-header">
+                <strong id="calendarMonthLabel">Noviembre 2026</strong>
+                <div class="cal-nav">
+                  <button type="button" id="prevMonthBtn" aria-label="Mes anterior">‹</button>
+                  <button type="button" id="nextMonthBtn" aria-label="Mes siguiente">›</button>
+                </div>
+              </div>
+
+              <div class="calendar-weekdays">
+                <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+              </div>
+
+              <div class="calendar-days" id="calendarDays"></div>
+
+              <div class="calendar-legend">
+                <span><i class="dot-blue"></i> Disponible</span>
+                <span><i class="dot-gray"></i> Sin cupos</span>
+              </div>
+
+              <div class="slots-header">
+                <strong id="selectedDateLabel">Horarios · día 5</strong>
+                <span>Hora de Bogotá</span>
+              </div>
+              <div class="time-slots" id="timeSlots"></div>
+            </div>
+
+            <div class="booking-summary-box" id="bookingSummaryBox"></div>
+
+            <div class="price-row">
+              <span>Costo base de la consulta</span>
+              <strong id="bookingPrice">$45.000 <small>COP</small></strong>
+            </div>
+
+            <button type="button" class="btn btn-success" id="confirmBookingBtn">
+              Confirmar y Reservar →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISTA 6: MI MASCOTA (HU-01 + EDITAR + OBSERVACIONES) -->
+      <section class="view hidden" id="view-pets">
+        <div class="section-title-block">
+          <h1>Mi mascota</h1>
+          <p>Gestiona su perfil y observaciones médicas o conductuales.</p>
+        </div>
+
+        <div id="registeredPetsList" class="pet-cards-stack"></div>
+
+        <div class="card-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 id="petFormTitle">Registrar nueva mascota</h2>
+            <button type="button" class="link-btn hidden" id="cancelEditPetBtn" onclick="cancelPetEdit()">Cancelar edición</button>
+          </div>
+
+          <form id="petForm" class="form-stack" novalidate>
+            <input type="hidden" id="editingPetId" />
+
+            <div class="field-group">
+              <label for="petName">Nombre de la mascota *</label>
+              <input type="text" id="petName" class="plain-input" placeholder="Ej. Max, Luna, Toby" />
+              <small class="error-msg hidden" id="errPetName"></small>
+            </div>
+
+            <div class="two-cols">
+              <div class="field-group">
+                <label for="petSpecies">Especie *</label>
+                <select id="petSpecies" class="plain-input">
+                  <option value="Perro">Perro 🐶</option>
+                  <option value="Gato">Gato 🐱</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="petBreed">Raza *</label>
+                <input type="text" id="petBreed" class="plain-input" placeholder="Ej. Golden Retriever" />
+                <small class="error-msg hidden" id="errPetBreed"></small>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="petNotes">Observaciones médicas o conductuales *</label>
+              <textarea id="petNotes" class="plain-input" rows="3" placeholder="Ej. Alergia a ciertos champús, reactivo con otros perros o sin novedades."></textarea>
+              <small class="helper-note">Visible para el especialista al momento de atender la cita.</small>
+              <small class="error-msg hidden" id="errPetNotes"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="savePetBtn">Guardar perfil de mascota</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VISTA 7: MIS CITAS (PROPIETARIO Y PROVEEDOR) -->
+      <section class="view hidden" id="view-appointments">
+        <div class="section-title-block">
+          <h1 id="appointmentsTitle">Mis citas</h1>
+          <p id="appointmentsSubtitle">Consulta el estado de tus solicitudes y reservas agendadas.</p>
+        </div>
+        <div id="appointmentsList" class="appointments-stack"></div>
+      </section>
+
+      <!-- VISTA 8: PERFIL + REINICIAR DEMO -->
+      <section class="view hidden" id="view-profile">
+        <div class="section-title-block">
+          <h1>Mi perfil</h1>
+          <p>Información de cuenta y herramientas de demostración.</p>
+        </div>
+        <div class="profile-grid">
+          <div class="card-panel" id="profileCard"></div>
+          <div class="card-panel">
+            <h3>Herramientas del MVP (Demo)</h3>
+            <p class="subtitle" style="margin:6px 0 12px;">
+              Restablece los datos de prueba para repetir la demostración en tu video o pruebas de usabilidad.
+            </p>
+            <button type="button" class="btn btn-outline" onclick="resetDemoData()">
+              🔄 Restablecer datos de demostración
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA -->
+    <nav class="bottom-nav hidden" id="bottomNav" aria-label="Navegación principal">
+      <button type="button" class="nav-item active" data-view="home" id="navHomeBtn">
+        <svg class="nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+        </svg>
+        <small>Inicio</small>
+      </button>
+      <button type="button" class="nav-item" data-view="appointments" id="navAppointmentsBtn">
+        <svg class="nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <rect x="3" y="5" width="18" height="16" rx="2"/>
+          <path d="M16 3v4M8 3v4M3 10h18"/>
+        </svg>
+        <small>Mis citas</small>
+      </button>
+      <button type="button" class="nav-item" data-view="pets" id="navPetsBtn">
+        <svg class="nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="7" cy="7" r="2"/>
+          <circle cx="12" cy="5.5" r="2"/>
+          <circle cx="17" cy="7.5" r="1.8"/>
+          <path d="M12 10.5c-2.6 0-4.5 2-4.5 4.2 0 1.7 1.4 2.8 3 2.4.9-.2 2.1-.2 3 0 1.6.4 3-.7 3-2.4 0-2.2-1.9-4.2-4.5-4.2z"/>
+        </svg>
+        <small>Mi mascota</small>
+      </button>
+      <button type="button" class="nav-item" data-view="profile" id="navProfileBtn">
+        <svg class="nav-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20c0-3.3 3.6-5.5 8-5.5s8 2.2 8 5.5"/>
+        </svg>
+        <small>Perfil</small>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
